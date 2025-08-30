@@ -8,16 +8,15 @@
 import SwiftUI
 
 struct ContentView: View {
+    static let username = "mazharulbelal"
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            RepoListCoordinator(username: Self.username)
         }
-        .padding()
     }
 }
+
 
 #Preview {
     ContentView()
