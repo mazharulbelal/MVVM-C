@@ -8,8 +8,9 @@ protocol AppNetworkProvider {
   func getUser(username: String) -> AnyPublisher<User, Error>
 }
 
-class AppNetworkClient: AppNetworkProvider {
-  var networkClient: NetworkProvider = NetworkClient.instance
+final class AppNetworkClient: AppNetworkProvider {
+  
+  private let networkClient: NetworkProvider = URLSessionNetworkClient.shared
   
   func getRepos(username: String) -> AnyPublisher<[Repo], Error> {
     networkClient.request(Router.repos(username: username)).decode()

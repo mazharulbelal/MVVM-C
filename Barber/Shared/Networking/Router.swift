@@ -10,7 +10,7 @@ enum Router: RequestInfoConvertible {
   
   
   private var baseURL: String {
-    APIConfig.shared.baseURL
+    EnvironmentConfig.shared.baseURL
   }
   
   private var headers: HTTPHeaders? {

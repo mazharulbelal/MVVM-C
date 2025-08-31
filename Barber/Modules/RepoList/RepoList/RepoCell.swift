@@ -14,13 +14,11 @@ struct RepoCell: View {
         VStack(spacing: 10) {
             VStack {
                 Text(repo.name ?? "")
-                    .leadingAlignment()
                 
                 if (repo.fork ?? false) {
                     Text("Forked from other repo")
                         .font(.caption)
                         .foregroundColor(.secondary)
-                        .leadingAlignment()
                 }
             }
             
@@ -29,7 +27,7 @@ struct RepoCell: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .lineLimit(2)
-                    .leadingAlignment()
+                 
             }
         }
     }

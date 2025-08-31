@@ -18,9 +18,6 @@ struct RepoDetailsView: View {
         VStack {
           Text(viewModel.repoName ?? "")
             .font(.title)
-            .leadingAlignment()
-          
-          
         }
       }
       .padding()

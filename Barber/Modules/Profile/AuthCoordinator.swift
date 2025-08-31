@@ -10,7 +10,7 @@ struct AuthCoordinator: View {
   
   var body: some View {
     NavigationView {
-      ProfileView(username: username)
+      ProfileView()
         .navigationBarItems(leading: Button("Close", action: {
           presentationMode.wrappedValue.dismiss()
         }))

@@ -12,7 +12,7 @@ class RepoDetailsViewModel: ObservableObject {
   
   @Published var repo: Repo?
   @Published var repoName: String?
-  var networkClient: GithubNetworkProvider = GithubNetworkClient()
+  var networkClient: AppNetworkProvider = AppNetworkClient()
   var s = Set<AnyCancellable>()
   
   init() {

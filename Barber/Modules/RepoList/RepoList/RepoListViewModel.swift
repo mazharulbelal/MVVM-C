@@ -10,7 +10,7 @@ import Combine
 
 class RepoListViewModel: ObservableObject {
     @Published var repos: [Repo] = []
-    var networkClient: GithubNetworkProvider = GithubNetworkClient()
+    var networkClient: AppNetworkProvider = AppNetworkClient()
     
     func getRepos() {
         networkClient

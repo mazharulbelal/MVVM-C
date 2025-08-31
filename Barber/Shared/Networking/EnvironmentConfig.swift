@@ -24,7 +24,7 @@ final class EnvironmentConfig {
   static let shared = EnvironmentConfig()
   private init() {}
   
-  var current: AppEnvironment = .dev
+  var current: AppEnvironment = .prod
   var baseURL: String { current.baseURL }
   
   func set(_ environment: AppEnvironment) {

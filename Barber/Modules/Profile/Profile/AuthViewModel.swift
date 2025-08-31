@@ -1,28 +1,21 @@
 
 
-import Foundation
 import Combine
 
 class AuthViewModel: ObservableObject {
-  @Published var user: User?
-  @Published var displayName: String?
-  @Published var followingText: String?
-  var networkClient: GithubNetworkProvider = GithubNetworkClient()
+  @Published var state: ViewState<User> = .idle
   
-  init() {
-    bind()
-  }
-  
-  private func bind() {
-    
-    $user.map({ $0?.name }).assign(to: &$displayName)
-    $user.map({ "Following: \($0?.following ?? 0)" }).assign(to: &$followingText)
-  }
+  private let networkClient = AppNetworkClient()
+  private var cancellables = Set<AnyCancellable>()
   
   func getUser(username: String) {
     networkClient.getUser(username: username)
-      .optionalize()
-      .replaceError(with: nil)
-      .assign(to: &$user)
+      .handleState(\.state, on: self)
+      .store(in: &cancellables)
   }
 }
+
+
+
+
+

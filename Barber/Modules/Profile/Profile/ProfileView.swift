@@ -5,28 +5,27 @@ import SwiftUI
 struct ProfileView: View {
   @StateObject private var viewModel = AuthViewModel()
   
-  let username: String
-  
-  var user: User? {
-    viewModel.user
-  }
-  
   var body: some View {
-    VStack(spacing: 10) {
-      
-      
-      Text(viewModel.displayName ?? "")
-        .font(.title2)
-        .leadingAlignment()
-      
-      VStack {
-        Text(viewModel.followingText ?? "")
+    VStack {
+      switch viewModel.state {
+      case .idle:
+        Text("Enter username").foregroundColor(.gray)
+      case .loading:
+        ProgressView("Loading...")
+      case .success(let user):
+        VStack(spacing: 8) {
+          Text(user.name ?? "dd")
+            .font(.title)
+          Text("Following: \(user.following ?? 0)")
+            .foregroundColor(.secondary)
+        }
+      case .failure(let message):
+        Text("Error: \(message)").foregroundColor(.red)
       }
-      
     }
-    .onAppear(perform: {
-      viewModel.getUser(username: username)
-    })
-    .navigationBarTitle("Profile", displayMode: .inline)
+    .padding()
+    .onAppear {
+      viewModel.getUser(username: "octocat")
+    }
   }
 }
