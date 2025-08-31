@@ -2,13 +2,13 @@
 import Foundation
 import Combine
 
-protocol GithubNetworkProvider {
+protocol AppNetworkProvider {
   func getRepos(username: String) -> AnyPublisher<[Repo], Error>
   func getRepo(username: String, name: String) -> AnyPublisher<Repo, Error>
   func getUser(username: String) -> AnyPublisher<User, Error>
 }
 
-class GithubNetworkClient: GithubNetworkProvider {
+class AppNetworkClient: AppNetworkProvider {
   var networkClient: NetworkProvider = NetworkClient.instance
   
   func getRepos(username: String) -> AnyPublisher<[Repo], Error> {

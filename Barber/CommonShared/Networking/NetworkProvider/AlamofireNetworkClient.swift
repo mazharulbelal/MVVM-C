@@ -9,8 +9,8 @@ import Foundation
 import Alamofire
 import Combine
 
-class NetworkClient: NetworkProvider {
-  static let instance = NetworkClient()
+class AlamofireNetworkClient: NetworkProvider {
+  static let instance = AlamofireNetworkClient()
   private let session: Session
   
   private init() {
